@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive Computer Networking Flowcharts, DNS Maps, IPv4/IPv6 Subnetting, OSI Model, and Network Topologies hosted on AWS S3.">
+  <title>NetAtlas — Computer Networking Maps &amp; Flowcharts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top"><span class="brand-mark">◈</span> netatlas</a>
+      <nav class="quick-nav" aria-label="Primary sections">
+        <a href="#osi-section">OSI &amp; TCP/IP</a>
+        <a href="#dns-section">DNS Map</a>
+        <a href="#ip-section">IP &amp; CIDR</a>
+        <a href="#topology-section">Topologies</a>
+        <a href="#handshake-section">TCP / TLS</a>
+        <a href="#packet-section">DHCP &amp; NAT</a>
+        <a href="#ports-section">Ports</a>
+      </nav>
+      <span class="live-pill"><span></span> S3 STATIC ATLAS</span>
+    </div>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">COMPLETE COMPUTER NETWORKING VISUAL REFERENCE</p>
+        <h1>Every network map, <em>crystal clear.</em></h1>
+        <p class="subhead">Interactive flowcharts and architecture blueprints for the OSI stack, DNS resolution, IPv4/IPv6 CIDR subnetting, enterprise topologies, TCP/TLS handshakes, and packet routing.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#osi-section">Explore Maps <span>↘</span></a>
+          <a class="btn-secondary" href="#ip-section">Open CIDR Calculator</a>
+        </div>
+      </div>
+      <div class="hero-diagram card" aria-label="End-to-End Packet Path Summary">
+        <div class="card-heading"><span>END-TO-END PACKET JOURNEY</span><span class="badge-green">L1 → L7</span></div>
+        <svg viewBox="0 0 440 215" class="mini-svg" role="img" aria-label="Client to Cloud Packet Path">
+          <defs>
+            <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L7,3 z" fill="#477de2"/>
+            </marker>
+          </defs>
+          <rect x="14" y="24" width="96" height="52" rx="10" fill="#eef4ff" stroke="#477de2" stroke-width="1.5"/>
+          <text x="62" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#17243a">Client Host</text>
+          <text x="62" y="63" text-anchor="middle" font-size="9" fill="#53647b">192.168.1.10</text>
+
+          <rect x="170" y="24" width="100" height="52" rx="10" fill="#f0fdf8" stroke="#22a978" stroke-width="1.5"/>
+          <text x="220" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#17243a">L2 Switch</text>
+          <text x="220" y="63" text-anchor="middle" font-size="9" fill="#53647b">MAC / VLAN</text>
+
+          <rect x="326" y="24" width="100" height="52" rx="10" fill="#fff7eb" stroke="#e59a24" stroke-width="1.5"/>
+          <text x="376" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#17243a">Gateway / NAT</text>
+          <text x="376" y="63" text-anchor="middle" font-size="9" fill="#53647b">L3 Routing</text>
+
+          <line x1="110" y1="50" x2="164" y2="50" stroke="#477de2" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+          <line x1="270" y1="50" x2="320" y2="50" stroke="#477de2" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+
+          <rect x="326" y="132" width="100" height="56" rx="10" fill="#f5f3ff" stroke="#7c5ce6" stroke-width="1.5"/>
+          <text x="376" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#17243a">DNS Resolver</text>
+          <text x="376" y="172" text-anchor="middle" font-size="9" fill="#53647b">Root → TLD → Auth</text>
+
+          <rect x="14" y="132" width="256" height="56" rx="10" fill="#17243a"/>
+          <text x="142" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">AWS S3 / Cloud Origin Server</text>
+          <text x="142" y="173" text-anchor="middle" font-size="9.5" fill="#9fb4d4">TCP 3-Way → TLS 1.3 → HTTP/2 200 OK</text>
+
+          <line x1="376" y1="76" x2="376" y2="126" stroke="#477de2" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+          <line x1="326" y1="160" x2="276" y2="160" stroke="#477de2" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 1. OSI & TCP/IP MODEL -->
+    <section id="osi-section" class="section-block">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 · LAYERED ARCHITECTURE &amp; ENCAPSULATION</p>
+          <h2>OSI 7-Layer vs. TCP/IP Model</h2>
+        </div>
+        <span class="section-note">Click any OSI layer to inspect headers, PDUs &amp; protocols</span>
+      </div>
+
+      <div class="two-col-wide">
+        <div class="card">
+          <div class="card-heading"><span>INTERACTIVE LAYER STACK</span><span>PDU &amp; ENCAPSULATION</span></div>
+          <div id="osi-stack" class="osi-stack"></div>
+        </div>
+
+        <div class="card detail-panel" id="osi-detail">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DNS RESOLUTION FLOWCHART -->
+    <section id="dns-section" class="section-block">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">02 · DOMAIN NAME SYSTEM</p>
+          <h2>DNS Recursive &amp; Iterative Resolution Map</h2>
+        </div>
+        <div class="pill-group" id="dns-step-controls">
+          <button class="pill-btn active" data-dns-step="all">Full Flow (1–8)</button>
+          <button class="pill-btn" data-dns-step="1">1–2 Local &amp; Recursive</button>
+          <button class="pill-btn" data-dns-step="3">3–4 Root Server (.)</button>
+          <button class="pill-btn" data-dns-step="5">5–6 TLD (.com)</button>
+          <button class="pill-btn" data-dns-step="7">7–8 Authoritative</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="svg-scroll">
+          <svg id="dns-svg" viewBox="0 0 980 350" class="diagram-svg" role="img" aria-label="DNS Resolution Flowchart">
+            <defs>
+              <marker id="dnsArrow" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+                <path d="M0,0 L0,7 L8,3.5 z" fill="#477de2"/>
+              </marker>
+              <marker id="dnsArrowReturn" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+                <path d="M0,0 L0,7 L8,3.5 z" fill="#22a978"/>
+              </marker>
+            </defs>
+
+            <!-- Actor Boxes -->
+            <g class="dns-node" data-step="1">
+              <rect x="20" y="115" width="145" height="110" rx="14" fill="#eef4ff" stroke="#477de2" stroke-width="2"/>
+              <text x="92" y="148" text-anchor="middle" font-size="13" font-weight="800" fill="#17243a">1. Client / Stub</text>
+              <text x="92" y="168" text-anchor="middle" font-size="11" fill="#53647b">Browser Cache</text>
+              <text x="92" y="185" text-anchor="middle" font-size="11" fill="#53647b">OS /etc/hosts</text>
+              <text x="92" y="206" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#477de2">UDP/TCP 53</text>
+            </g>
+
+            <g class="dns-node" data-step="2">
+              <rect x="255" y="115" width="165" height="110" rx="14" fill="#17243a"/>
+              <text x="337" y="148" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">2. Recursive DNS</text>
+              <text x="337" y="168" text-anchor="middle" font-size="11" fill="#b8c7de">ISP / 1.1.1.1 / 8.8.8.8</text>
+              <text x="337" y="185" text-anchor="middle" font-size="11" fill="#b8c7de">Checks local cache</text>
+              <text x="337" y="206" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#7dd3fc">Iterative Worker</text>
+            </g>
+
+            <g class="dns-node" data-step="3">
+              <rect x="550" y="22" width="180" height="82" rx="12" fill="#fff7eb" stroke="#e59a24" stroke-width="2"/>
+              <text x="640" y="50" text-anchor="middle" font-size="13" font-weight="800" fill="#17243a">3. Root Server (.)</text>
+              <text x="640" y="69" text-anchor="middle" font-size="11" fill="#53647b">13 Logical Clusters (a–m)</text>
+              <text x="640" y="87" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#b45309">Returns .com NS</text>
+            </g>
+
+            <g class="dns-node" data-step="5">
+              <rect x="550" y="132" width="180" height="82" rx="12" fill="#f5f3ff" stroke="#7c5ce6" stroke-width="2"/>
+              <text x="640" y="160" text-anchor="middle" font-size="13" font-weight="800" fill="#17243a">4. TLD Server (.com)</text>
+              <text x="640" y="179" text-anchor="middle" font-size="11" fill="#53647b">Verisign / Registry</text>
+              <text x="640" y="197" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#6d28d9">Returns Domain NS</text>
+            </g>
+
+            <g class="dns-node" data-step="7">
+              <rect x="550" y="242" width="180" height="82" rx="12" fill="#f0fdf8" stroke="#22a978" stroke-width="2"/>
+              <text x="640" y="270" text-anchor="middle" font-size="13" font-weight="800" fill="#17243a">5. Authoritative NS</text>
+              <text x="640" y="289" text-anchor="middle" font-size="11" fill="#53647b">Route 53 / Cloudflare</text>
+              <text x="640" y="307" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#15803d">A: 93.184.216.34</text>
+            </g>
+
+            <g class="dns-node" data-step="8">
+              <rect x="790" y="128" width="170" height="90" rx="14" fill="#eef4ff" stroke="#477de2" stroke-width="2"/>
+              <text x="875" y="158" text-anchor="middle" font-size="13" font-weight="800" fill="#17243a">6. Target Web Host</text>
+              <text x="875" y="178" text-anchor="middle" font-size="11" fill="#53647b">TCP Connect to IP</text>
+              <text x="875" y="198" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#477de2">HTTPS :443</text>
+            </g>
+
+            <!-- Flow Arrows -->
+            <g class="dns-flow" data-group="1">
+              <line x1="165" y1="150" x2="248" y2="150" stroke="#477de2" stroke-width="2" marker-end="url(#dnsArrow)"/>
+              <text x="206" y="140" text-anchor="middle" font-size="10" font-weight="700" fill="#477de2">① Query</text>
+              <line x1="255" y1="190" x2="172" y2="190" stroke="#22a978" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#dnsArrowReturn)"/>
+              <text x="212" y="206" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">⑧ IP + TTL</text>
+            </g>
+
+            <g class="dns-flow" data-group="3">
+              <path d="M420,132 L542,56" fill="none" stroke="#477de2" stroke-width="2" marker-end="url(#dnsArrow)"/>
+              <text x="466" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="#477de2">② Ask Root</text>
+              <path d="M550,78 L426,148" fill="none" stroke="#22a978" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#dnsArrowReturn)"/>
+              <text x="502" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">③ .com NS</text>
+            </g>
+
+            <g class="dns-flow" data-group="5">
+              <line x1="420" y1="164" x2="542" y2="164" stroke="#477de2" stroke-width="2" marker-end="url(#dnsArrow)"/>
+              <text x="482" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#477de2">④ Ask TLD</text>
+              <line x1="550" y1="184" x2="428" y2="184" stroke="#22a978" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#dnsArrowReturn)"/>
+              <text x="484" y="198" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">⑤ Auth NS</text>
+            </g>
+
+            <g class="dns-flow" data-group="7">
+              <path d="M420,198 L542,272" fill="none" stroke="#477de2" stroke-width="2" marker-end="url(#dnsArrow)"/>
+              <text x="464" y="252" text-anchor="middle" font-size="10" font-weight="700" fill="#477de2">⑥ Ask Auth</text>
+              <path d="M550,294 L426,214" fill="none" stroke="#22a978" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#dnsArrowReturn)"/>
+              <text x="506" y="274" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">⑦ A Record</text>
+            </g>
+
+            <g class="dns-flow" data-group="8">
+              <line x1="730" y1="173" x2="782" y2="173" stroke="#477de2" stroke-width="2" marker-end="url(#dnsArrow)"/>
+              <text x="756" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#477de2">Connect</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="dns-caption" class="info-banner">
+          <strong>Full Resolution Path:</strong> ① Client queries Recursive Resolver → ②–③ Resolver queries Root Server for <code>.com</code> TLD → ④–⑤ Resolver queries <code>.com</code> TLD for Authoritative NS → ⑥–⑦ Authoritative NS returns <code>A/AAAA</code> IP record → ⑧ Resolver caches record for <code>TTL</code> seconds and returns IP to client.
+        </div>
+
+        <div class="record-grid">
+          <div class="record-chip"><b>A</b><span>Maps hostname → 32-bit IPv4 address</span></div>
+          <div class="record-chip"><b>AAAA</b><span>Maps hostname → 128-bit IPv6 address</span></div>
+          <div class="record-chip"><b>CNAME</b><span>Canonical name alias to another domain</span></div>
+          <div class="record-chip"><b>MX</b><span>Mail exchanger server + priority weight</span></div>
+          <div class="record-chip"><b>NS</b><span>Delegates zone to authoritative name servers</span></div>
+          <div class="record-chip"><b>TXT</b><span>SPF, DKIM, DMARC &amp; domain verification</span></div>
+          <div class="record-chip"><b>PTR</b><span>Reverse DNS lookup (IP → hostname)</span></div>
+          <div class="record-chip"><b>SOA</b><span>Zone serial, refresh, retry &amp; primary NS</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. IP ADDRESSING & CIDR MAP -->
+    <section id="ip-section" class="section-block">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">03 · LAYER 3 ADDRESSING &amp; SUBNETTING</p>
+          <h2>IPv4 / IPv6 Address Map &amp; CIDR Calculator</h2>
+        </div>
+        <span class="section-note">32-bit IPv4 (4.29B) vs. 128-bit IPv6 (3.4 × 10³⁸)</span>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-heading"><span>IPv4 RESERVED &amp; PRIVATE RANGES</span><span>RFC 1918 / RFC 6598</span></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Block / Class</th><th>CIDR Range</th><th>Addresses</th><th>Purpose</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><b>Private Class A</b></td><td><code>10.0.0.0/8</code></td><td>16,777,216</td><td>Enterprise &amp; Cloud VPCs</td></tr>
+                <tr><td><b>CGNAT (Shared)</b></td><td><code>100.64.0.0/10</code></td><td>4,194,304</td><td>ISP Carrier-Grade NAT</td></tr>
+                <tr><td><b>Loopback</b></td><td><code>127.0.0.0/8</code></td><td>16,777,216</td><td>Localhost self-testing</td></tr>
+                <tr><td><b>APIPA Link-Local</b></td><td><code>169.254.0.0/16</code></td><td>65,536</td><td>DHCP failure fallback / AWS IMDS</td></tr>
+                <tr><td><b>Private Class B</b></td><td><code>172.16.0.0/12</code></td><td>1,048,576</td><td>Docker bridges &amp; mid-size nets</td></tr>
+                <tr><td><b>Private Class C</b></td><td><code>192.168.0.0/16</code></td><td>65,536</td><td>Home &amp; small office LANs</td></tr>
+                <tr><td><b>Multicast (Class D)</b></td><td><code>224.0.0.0/4</code></td><td>268,435,456</td><td>OSPF, VRRP, mDNS, streaming</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="ipv6-strip">
+            <div class="card-heading"><span>IPv6 128-BIT STRUCTURE</span><span>8 × 16-BIT HEX GROUPS</span></div>
+            <div class="ipv6-boxes">
+              <div class="v6-box blue"><b>48 bits</b><span>Global Routing Prefix</span><small>2001:0db8:85a3</small></div>
+              <div class="v6-box purple"><b>16 bits</b><span>Subnet ID</span><small>:0000:</small></div>
+              <div class="v6-box green"><b>64 bits</b><span>Interface ID (EUI-64 / Random)</span><small>8a2e:0370:7334</small></div>
+            </div>
+            <p class="muted-note">Key prefixes: <code>::1/128</code> Loopback · <code>fe80::/10</code> Link-Local · <code>fc00::/7</code> Unique Local (ULA) · <code>2000::/3</code> Global Unicast · <code>ff00::/8</code> Multicast</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-heading"><span>INTERACTIVE IPv4 CIDR SUBNET CALCULATOR</span><span>LIVE BITMASK</span></div>
+          <form id="cidr-form" class="cidr-controls">
+            <label>
+              <span>IPv4 Address</span>
+              <input id="cidr-ip" type="text" value="192.168.10.42" placeholder="e.g. 10.24.16.5">
+            </label>
+            <label>
+              <span>Prefix (/CIDR)</span>
+              <select id="cidr-prefix"></select>
+            </label>
+          </form>
+          <div id="cidr-error" class="error-text"></div>
+          <div id="cidr-results" class="cidr-grid"></div>
+          <div class="bit-bar-wrap">
+            <div class="bit-bar-label"><span>Network Bits</span><span>Host Bits</span></div>
+            <div id="bit-bar" class="bit-bar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. NETWORK TOPOLOGIES MAP -->
+    <section id="topology-section" class="section-block">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">04 · PHYSICAL &amp; LOGICAL ARCHITECTURES</p>
+          <h2>Network Topologies Map</h2>
+        </div>
+        <div class="pill-group" id="topo-controls">
+          <button class="pill-btn active" data-topo="spine-leaf">Spine-Leaf (Clos)</button>
+          <button class="pill-btn" data-topo="star">Star (Hub-Spoke)</button>
+          <button class="pill-btn" data-topo="mesh">Full Mesh</button>
+          <button class="pill-btn" data-topo="ring">Ring</button>
+          <button class="pill-btn" data-topo="bus">Bus</button>
+          <button class="pill-btn" data-topo="hybrid">Hybrid / 3-Tier</button>
+        </div>
+      </div>
+
+      <div class="two-col-wide">
+        <div class="card center-box">
+          <svg id="topo-svg" viewBox="0 0 540 310" class="diagram-svg" role="img" aria-label="Network Topology Diagram"></svg>
+        </div>
+        <div class="card detail-panel" id="topo-detail"></div>
+      </div>
+    </section>
+
+    <!-- 5. TCP 3-WAY HANDSHAKE & TLS 1.3 SEQUENCE -->
+    <section id="handshake-section" class="section-block">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">05 · TRANSPORT &amp; CRYPTOGRAPHIC SESSION FLOW</p>
+          <h2>TCP 3-Way Handshake, TLS 1.3 &amp; HTTP Sequence</h2>
+        </div>
+        <span class="section-note">1-RTT TLS 1.3 reduces connection latency before first byte</span>
+      </div>
+
+      <div class="card">
+        <div class="svg-scroll">
+          <svg viewBox="0 0 960 360" class="diagram-svg" role="img" aria-label="TCP and TLS Sequence Diagram">
+            <defs>
+              <marker id="seqRight" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+                <path d="M0,0 L0,7 L8,3.5 z" fill="#477de2"/>
+              </marker>
+              <marker id="seqLeft" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+                <path d="M0,0 L0,7 L8,3.5 z" fill="#22a978"/>
+              </marker>
+              <marker id="seqPurple" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+                <path d="M0,0 L0,7 L8,3.5 z" fill="#7c5ce6"/>
+              </marker>
+            </defs>
+
+            <!-- Lifelines -->
+            <rect x="130" y="14" width="160" height="40" rx="10" fill="#17243a"/>
+            <text x="210" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Client (Ephemeral Port)</text>
+            <line x1="210" y1="54" x2="210" y2="345" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6,5"/>
+
+            <rect x="670" y="14" width="160" height="40" rx="10" fill="#477de2"/>
+            <text x="750" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Server (TCP Port 443)</text>
+            <line x1="750" y1="54" x2="750" y2="345" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6,5"/>
+
+            <!-- Phase Bands -->
+            <rect x="20" y="64" width="920" height="92" rx="8" fill="#f8fafc"/>
+            <text x="34" y="84" font-size="10" font-weight="800" fill="#477de2">PHASE 1 · TCP 3-WAY HANDSHAKE</text>
+
+            <line x1="210" y1="84" x2="742" y2="102" stroke="#477de2" stroke-width="2" marker-end="url(#seqRight)"/>
+            <text x="480" y="84" text-anchor="middle" font-size="11" font-family="JetBrains Mono" font-weight="600" fill="#17243a">1. SYN (Seq = x, MSS = 1460, Window Size)</text>
+
+            <line x1="750" y1="112" x2="218" y2="130" stroke="#22a978" stroke-width="2" marker-end="url(#seqLeft)"/>
+            <text x="480" y="113" text-anchor="middle" font-size="11" font-family="JetBrains Mono" font-weight="600" fill="#15803d">2. SYN-ACK (Seq = y, Ack = x + 1)</text>
+
+            <line x1="210" y1="140" x2="742" y2="152" stroke="#477de2" stroke-width="2" marker-end="url(#seqRight)"/>
+            <text x="480" y="141" text-anchor="middle" font-size="11" font-family="JetBrains Mono" font-weight="600" fill="#17243a">3. ACK (Seq = x + 1, Ack = y + 1) → ESTABLISHED</text>
+
+            <!-- TLS Phase -->
+            <rect x="20" y="164" width="920" height="96" rx="8" fill="#f5f3ff"/>
+            <text x="34" y="184" font-size="10" font-weight="800" fill="#7c5ce6">PHASE 2 · TLS 1.3 HANDSHAKE (1-RTT)</text>
+
+            <line x1="210" y1="186" x2="742" y2="206" stroke="#7c5ce6" stroke-width="2" marker-end="url(#seqPurple)"/>
+            <text x="480" y="187" text-anchor="middle" font-size="11" font-family="JetBrains Mono" font-weight="600" fill="#4c1d95">4. ClientHello (SNI, Cipher Suites, KeyShare X25519)</text>
+
+            <line x1="750" y1="218" x2="218" y2="238" stroke="#22a978" stroke-width="2" marker-end="url(#seqLeft)"/>
+            <text x="480" y="219" text-anchor="middle" font-size="11" font-family="JetBrains Mono" font-weight="600" fill="#15803d">5. ServerHello + KeyShare + {Certificate, CertVerify, Finished}</text>
+
+            <line x1="210" y1="248" x2="742" y2="258" stroke="#7c5ce6" stroke-width="2" marker-end="url(#seqPurple)"/>
+            <text x="480" y="248" text-anchor="middle" font-size="11" font-family="JetBrains Mono" font-weight="600" fill="#4c1d95">6. Client {Finished} + Encrypted HTTP/2 GET /index.html</text>
+
+            <!-- Application Data & Teardown -->
+            <rect x="20" y="268" width="920" height="72" rx="8" fill="#f0fdf8"/>
+            <text x="34" y="288" font-size="10" font-weight="800" fill="#15803d">PHASE 3 · ENCRYPTED DATA &amp; GRACEFUL TEARDOWN</text>
+
+            <line x1="750" y1="294" x2="218" y2="308" stroke="#22a978" stroke-width="2" marker-end="url(#seqLeft)"/>
+            <text x="480" y="294" text-anchor="middle" font-size="11" font-family="JetBrains Mono" font-weight="600" fill="#15803d">7. Encrypted TLS Application Data (HTTP 200 OK)</text>
+
+            <line x1="210" y1="322" x2="742" y2="334" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#seqRight)"/>
+            <text x="480" y="322" text-anchor="middle" font-size="11" font-family="JetBrains Mono" fill="#475569">8. FIN-ACK ⇄ ACK / FIN-ACK ⇄ ACK (4-Way Close)</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DHCP DORA, ARP, NAT & FIREWALL FLOW -->
+    <section id="packet-section" class="section-block">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">06 · CORE INFRASTRUCTURE SERVICES</p>
+          <h2>DHCP (DORA), ARP Resolution &amp; NAT/PAT Flow</h2>
+        </div>
+        <span class="section-note">How a device boots on a LAN and reaches the public Internet</span>
+      </div>
+
+      <div class="three-col">
+        <article class="card">
+          <div class="card-heading"><span>DHCP LEASE FLOW</span><span class="badge-blue">UDP 67 / 68</span></div>
+          <h3>DORA 4-Step Process</h3>
+          <ol class="flow-steps">
+            <li><b>Discover (Broadcast):</b> Client sends <code>0.0.0.0 → 255.255.255.255</code> looking for a DHCP server.</li>
+            <li><b>Offer (Unicast/Broadcast):</b> Server proposes IP <code>192.168.1.50</code>, mask, gateway &amp; DNS.</li>
+            <li><b>Request (Broadcast):</b> Client formally accepts the offered lease parameters.</li>
+            <li><b>Acknowledge (ACK):</b> Server commits lease timer (T1 50% renew, T2 87.5% rebind).</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <div class="card-heading"><span>ARP &amp; GATEWAY L2/L3</span><span class="badge-green">ETHERNET 0x0806</span></div>
+          <h3>IP-to-MAC Resolution</h3>
+          <ol class="flow-steps">
+            <li><b>Subnet Check:</b> Host ANDs target IP with subnet mask; remote IPs route to Default Gateway.</li>
+            <li><b>ARP Request:</b> Broadcasts <code>FF:FF:FF:FF:FF:FF</code> asking <em>"Who has 192.168.1.1?"</em></li>
+            <li><b>ARP Reply:</b> Gateway replies unicast with its physical MAC address.</li>
+            <li><b>Hop-by-Hop Rewrite:</b> L2 MAC headers rewrite at every router hop; L3 IP stays intact (unless NAT).</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <div class="card-heading"><span>NAT / PAT TRANSLATION</span><span class="badge-amber">RFC 3022</span></div>
+          <h3>Port Address Translation</h3>
+          <ol class="flow-steps">
+            <li><b>Outbound Egress:</b> Internal <code>192.168.1.50:51422</code> hits WAN router.</li>
+            <li><b>State Table Entry:</b> Router maps private socket → public <code>203.0.113.8:40112</code>.</li>
+            <li><b>Firewall Inspection:</b> Stateful engine tracks TCP flags &amp; permits matching return traffic.</li>
+            <li><b>Inbound Return:</b> Destination rewritten back to <code>192.168.1.50:51422</code> and delivered.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. PORTS & PROTOCOLS REFERENCE -->
+    <section id="ports-section" class="section-block">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">07 · QUICK LOOKUP</p>
+          <h2>Well-Known Ports &amp; Protocols Map</h2>
+        </div>
+        <div class="search-mini">
+          <input id="port-search" type="search" placeholder="Filter port, protocol, or layer (e.g. 443, BGP, UDP)…" aria-label="Filter ports and protocols">
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Port</th><th>Transport</th><th>Protocol</th><th>OSI Layer</th><th>Function &amp; Security Note</th></tr>
+            </thead>
+            <tbody id="ports-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>◈ netatlas</span>
+      <span>Computer Networking Maps &amp; Flowcharts · Deployed on AWS S3 via Terraform</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
